@@ -2,11 +2,12 @@
     let { score, best, onnewgame } = $props();
 </script>
 
-<div class=scoreBoard>
-<p> SCORE: {score}</p>
-<p>BEST: {best}</p>
-<button class="btn" onclick={onnewgame}>New Game</button>
+<div class="scoreBoard">
+    <p>SCORE: {score}</p>
+    <p>BEST: {best}</p>
+    <button class="btn" onclick={onnewgame}>New Game</button>
 </div>
+
 <style>
     .scoreBoard {
         display: flex;
