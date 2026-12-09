@@ -1,6 +1,8 @@
 <script>
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
+    let { user } = $props();
+
 </script>
 
 <header>
@@ -61,6 +63,22 @@
                     2048</a
                 >
             </li>
+            <li class="nav-list">
+                <a class="btn" href={resolve("/games/battleship")}
+                aria-current={page.url.pathname.startsWith(resolve("/games/battleship")) ? "page" : undefined}>
+                Battleship</a>
+            </li>
+            {#if user}
+            <li class="nav-list"><span class="nav-user">{user.email}</span></li>
+            <li class="nav-list">
+                <form method="POST" action={resolve("/logout")}>
+                    <button class="btn">Log out</button>
+                </form>
+            </li>
+        {:else}
+            <li class="nav-list"><a class="btn" href={resolve("/login")}>Log in</a></li>
+            <li class="nav-list"><a class="btn" href={resolve("/register")}>Register</a></li>
+        {/if}
         </ul>
     </nav>
     <p class="nav-bar-name">Jeremy Spicehandler</p>
