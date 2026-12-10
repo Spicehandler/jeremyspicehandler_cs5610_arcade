@@ -1,10 +1,10 @@
-import { env } from '$env/dynamic/private';
-console.log('API_URL is:', env.API_URL);
+import { API_URL } from '$app/env/private';
+
 export async function api(path, { method = 'GET', body, token } = {}) {
     const headers = { 'Content-Type': 'application/json' };
     if (token) headers.Authorization = `Bearer ${token}`;
 
-    const res = await fetch(`${env.API_URL}${path}`, {
+    const res = await fetch(`${API_URL}${path}`, {
         method,
         headers,
         body: body ? JSON.stringify(body) : undefined,

@@ -1,7 +1,7 @@
 import { api } from '#lib/server/api.js';
 
 export async function handle({ event, resolve }) {
-    const token = event.cookies.get('sessions') ?? null;
+    const token = event.cookies.get('session') ?? null;
     event.locals.token = token;
     event.locals.user = null;
 
